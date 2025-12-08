@@ -14,31 +14,34 @@ public class ValidationService {
         }
 
         // 2) пройти по всем символам 3) проверить наличие в алфавите 4) выбросить исключение с инфо о позиции ошибки
-        String upperText = text.toUpperCase();
-        for (int i = 0; i < upperText.length(); i++) {
-            char c = upperText.charAt(i);
-            if (!Alphabet.TEXT_TO_CAESAR.containsKey(c)) {
-                throw new CaesarException(String.format("Неподдерживаемый символ '%c' в позиции %d. Выберите \"3. Справка по алфавиту Морзе\" и проверьте содержимое словаря!", c, (i + 1)));
+        String lowerText = text.toLowerCase();
+
+        for (int i = 0; i < lowerText.length(); i++) {
+
+            char c = lowerText.charAt(i);
+            if (!Alphabet.alphabetIndex.containsKey(c)) {
+                throw new CaesarException(String.format("Неподдерживаемый символ '%c' в позиции %d. Выберите \"3. Справка по алфавиту Цезаря\" и проверьте содержимое словаря!", c, (i + 1)));
             }
+
         }
     }
 
-    public void validateCaesarCode(String caesarCode)  throws CaesarException {
-        // todo: валидация кода Морзе
+    public void validateCaesarCode(String caesarCode) throws CaesarException {
+
         // 1) проверить на null и пустоту
         if (caesarCode == null || caesarCode.trim().isEmpty()) {
-            throw new CaesarException("Код Морзе не может быть пустым!");
+            throw new CaesarException("Текст для кодирования не может быть пустым");
         }
-        // 2) разбить на отдельные коды [.-] [.--] [--] - результат split
-        String[] symbols = caesarCode.trim().split(" ");
-        // 3) Проверить каждый код (кроме разделителя слов) 4) Выбросить исключение с инфо о позиции ошибки
-        for (int i = 0; i < symbols.length; i++) {
-            String symbol = symbols[i];
-            // см textToMorse.put(' ', "/");
-            if (!symbol.equals("/") && !Alphabet.CAESAR_TO_TEXT.containsKey(symbol)) {
-                throw new CaesarException(
-                        String.format("Некорректный код Морзе '%s' в позиции %d", symbol, (i + 1)));
+
+        // 2) пройти по всем символам 3) проверить наличие в алфавите 4) выбросить исключение с инфо о позиции ошибки
+        String lowerText = caesarCode.toLowerCase();
+        for (int i = 0; i < lowerText.length(); i++) {
+
+            char c = lowerText.charAt(i);
+            if (!Alphabet.alphabetIndex.containsKey(c)) {
+                throw new CaesarException(String.format("Неподдерживаемый символ '%c' в позиции %d. Выберите \"3. Справка по алфавиту Цезаря\" и проверьте содержимое словаря!", c, (i + 1)));
             }
+
         }
     }
 

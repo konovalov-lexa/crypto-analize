@@ -62,7 +62,7 @@ public class CaesarApp {
     }
 
     private void printWelcomeMessage() {
-        System.out.println("АЗБУКА МОРЗЕ v.1.0");
+        System.out.println("ШИФР ЦЕЗАРЯ v.1.0");
         System.out.println("Профессиональный кодер-декодер");
         System.out.println("=".repeat(50));
 
@@ -70,11 +70,16 @@ public class CaesarApp {
 
     private void showMainMenu() {
         System.out.println("ГЛАВНОЕ МЕНЮ: ");
-        System.out.println("1. Закодировать файл (текст -> Морзе)");
-        System.out.println("2. Декодировать файл (Морзе -> текст)");
-        System.out.println("3. Справка по алфавиту Морзе");
+        System.out.println("1. Закодировать файл (текст -> шифр Цезаря)");
+        System.out.println("2. Декодировать файл (шифр Цезаря -> текст)");
+        System.out.println("3. Справка по алфавиту шифр Цезаря");
         System.out.println("0. Выход");
         System.out.print("Выберите действие: ");
+    }
+
+    private void processWriteShift() {
+        System.out.println("Введите ключ шифрования / дешифрования:");
+        caesarCoder.shift = Integer.parseInt(scanner.nextLine());
     }
 
     private void processEncodeFile() {
@@ -82,6 +87,7 @@ public class CaesarApp {
         System.out.println("Кодирование файла:");
         try {
             String inputFile = getInputFilePath();
+            processWriteShift();
             String outputFile = getOutputFilePath();
 
             String context = fileService.readFile(inputFile);
@@ -102,6 +108,7 @@ public class CaesarApp {
 
         try {
             String inputFile = getInputFilePath();
+            processWriteShift();
             String outputFile = getOutputFilePath();
 
             String content = fileService.readFile(inputFile);
@@ -116,7 +123,7 @@ public class CaesarApp {
     }
 
     private String getInputFilePath() {
-        System.out.print("Введите путь к исходному файлу (с кодом Морзе) и его имя: ");
+        System.out.print("Введите путь к исходному файлу и его имя: ");
         return scanner.nextLine().trim();
     }
 
@@ -140,53 +147,60 @@ public class CaesarApp {
     }
 
     private void showAlphabetInfo() {
-        System.out.println("\n АЛФАВИТ МОРЗЕ");
+        System.out.println("\n АЛФАВИТ");
         System.out.println("────────────────");
 
-        System.out.println("\nРУССКИЕ БУКВЫ:");
         int count = 0;
-        for (char c = 'А'; c <= 'Я'; c++) {
-            String caesar = Alphabet.TEXT_TO_CAESAR.get(c);
-            if (caesar != null) {
-                System.out.printf("  %c → %s%n", c, caesar);
-                count++;
-            }
-        }
-        System.out.println("В словаре всего " + count + " РУССКИХ БУКВ");
+        for (int i = 0; i <Alphabet.ALPHABET.length; i++) {
+            char caesar = Alphabet.ALPHABET[i];
+            System.out.printf("  %c ", caesar);
+            count++;
 
-        System.out.println("\nЦИФРЫ:");
-        count = 0;
-        for (char c = '0'; c <= '9'; c++) {
-            String caesar = Alphabet.TEXT_TO_CAESAR.get(c);
-            if (caesar != null) {
-                System.out.printf("  %c → %s%n", c, caesar);
-                count++;
-            }
         }
-        System.out.println("В словаре всего " + count + " ЦИФР");
+        System.out.println("В словаре всего " + count + " символов");
 
 
-        System.out.println("\nЗНАКИ ПРЕПИНАНИЯ И СИМВОЛЫ:");
-        // Выводим остальные символы (не буквы и не цифры)
-        count = 0;
-        for (Map.Entry<Character, String> entry : Alphabet.TEXT_TO_CAESAR.entrySet()) {
-            char c = entry.getKey();
-            if (!(c >= 'А' && c <= 'Я') && !(c >= '0' && c <= '9')) {
-                String displayChar = c == ' ' ? "[ПРОБЕЛ]" : String.valueOf(c);
-                System.out.printf("  %s → %s%n", displayChar, entry.getValue());
-                count++;
-            }
-        }
-        System.out.println("В словаре всего " + count + " ЗНАКОВ ПРЕПИНАНИЯ И СИМВОЛОВ");
+//    private void showAlphabetInfo() {
+//        System.out.println("\n АЛФАВИТ");
+//        System.out.println("────────────────");
+//
+//        System.out.println("\nРУССКИЕ БУКВЫ:");
+//        int count = 0;
+//        for (char c = 'а'; c <= 'я'; c++) {
+//            char caesar = Alphabet.ALPHABET[c];
+//            System.out.printf("  %c → %s%n", c, caesar);
+//            count++;
+//
+//        }
+//        System.out.println("В словаре всего " + count + " РУССКИХ БУКВ");
+//
+//        System.out.println("\nЦИФРЫ:");
+//        count = 0;
+//        for (char c = '0'; c <= '9'; c++) {
+//            char caesar = Alphabet.ALPHABET[c];
+//            System.out.printf("  %c → %s%n", c, caesar);
+//            count++;
+//        }
+//        System.out.println("В словаре всего " + count + " ЦИФР");
+//
+//
+//        System.out.println("\nЗНАКИ ПРЕПИНАНИЯ И СИМВОЛЫ:");
+//        // Выводим остальные символы (не буквы и не цифры)
+//        count = 0;
+//        for (int i = 0; i < Alphabet.ALPHABET.length; i++) {
+//            char c = Alphabet.ALPHABET[i];
+//            if (!(c >= 'я' && c <= 'я') && !(c >= '0' && c <= '9')) {
+////                String displayChar = c == ' ' ? "[ПРОБЕЛ]" : String.valueOf(c);
+//                System.out.printf("  %s → %s%n", c, c);
+//                count++;
+//            }
+//        }
+//        System.out.println("В словаре всего " + count + " ЗНАКОВ ПРЕПИНАНИЯ И СИМВОЛОВ");
 
         System.out.println("\nПримеры кодирования:");
         System.out.println("  'SOS' → ... --- ...");
         System.out.println("  'ПРИВЕТ' → .--. .-. .. .-- . -");
         System.out.println("\nПравила:");
-        System.out.println("• Символы разделяются пробелами");
-        System.out.println("• Слова разделяются знаком '/'");
         System.out.println("• Поддерживаются русские буквы, цифры, базовые знаки препинания");
     }
-
-
 }
